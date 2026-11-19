@@ -1,10 +1,46 @@
+# Classes
 
+# Class 1: Destination
 class Destination: 
+    # Constructors to assign each variable
     def __init__(self, destination_id, country, daily_budget):
         self.destination_id = destination_id
         self.country = country
         self.daily_budget = daily_budget
 
+    # A function to add destination
+    def add_destination(country, daily_budget):
+        global next_destination_id
+        new_destination = Destination(next_destination_id, country, daily_budget);
+        destination_db.append(new_destination)
+        next_destination_id += 1
+        
+    # A function to list destinations
+    def list_destinations():       
+        if not destination_db:
+            print("There is no destinations in the database!")
+        else:
+            for i in range(len(destination_db)):
+                d = destination_db[i]
+                d.print_destination()
+
+    # A function to search destinations by country name
+    def find_destinations(term):
+        related_destination = []
+        for i in range(len(destination_db)):
+            if term in destination_db[i].country.lower(): 
+                related_d = destination_db[i]
+                related_destination.append(related_d) 
+        if not related_destination:
+            print(f"There is no match found for {term}!")
+        else:
+            for i in range(len(related_destination)):
+                related_d = related_destination[i]
+                related_d.print_destination()
+
+    # A function to remove 
+
+    # A function to print details of a destination
     def print_destination(self):
         print("|-------------------|")
         print("|    Destination    |")
