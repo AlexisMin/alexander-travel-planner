@@ -38,7 +38,18 @@ class Destination:
                 related_d = related_destination[i]
                 related_d.print_destination()
 
-    # A function to remove 
+    # A function to remove a destination
+    def remove_destination(country):
+        for i in range(len(destination_db)):
+            if country == destination_db[i].country:
+                confirm = input("Are you sure to delete (Yes/No)? Enter here: ")
+                if confirm == "Yes":
+                    destination_db.pop(i)
+                    print(f"{country} is deleted")
+                    break
+                elif confirm == "No":
+                    print(f"{country} is not deleted yet")
+                    break
 
     # A function to print details of a destination
     def print_destination(self):
