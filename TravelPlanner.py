@@ -66,11 +66,14 @@ def add_destination(country, daily_budget):
 
     next_destination_id += 1
 
+    print()
+
 
 # Task 2: List all destinations
 def list_destinations():
     if not destination_db:
         print("There are no destinations in the database!")
+        print()
     else:
         for i in range(len(destination_db)):
             d = destination_db[i]
@@ -116,17 +119,21 @@ def remove_destination(country):
             if confirm.lower() == "yes":
                 destination_db.pop(i)
                 print(f"{country} is deleted!")
+                print()
                 return
 
             elif confirm.lower() == "no":
                 print(f"{country} was not deleted!")
+                print()
                 return
 
             else:
                 print("Invalid confirmation!")
+                print()
                 return
 
     print(f"Destination '{country}' was not found!")
+    print()
 
 # ==========================================
 # Main Menu Setting
@@ -143,6 +150,7 @@ def display_menu():
         print("4. Search a destination by ID")
         print("5. Delete a destination")
         print("6. Quit")
+        print()
         
         try:
             choice = int(input("Enter your choice: "))
