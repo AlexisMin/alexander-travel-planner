@@ -128,36 +128,58 @@ def remove_destination(country):
 
     print(f"Destination '{country}' was not found!")
 
+# ==========================================
+# Main Menu Setting
+# ==========================================
+def display_menu():
+    flag = True
+    while flag:
+        print("---------------------------------")
+        print("|    Alexander Travel & Tour    |")
+        print("---------------------------------")
+        print("1. Create a new destination")
+        print("2. List all destinations")
+        print("3. Search destination(s) using a key term")
+        print("4. Search a destination by ID")
+        print("5. Delete a destination")
+        print("6. Quit")
+        
+        try:
+            choice = int(input("Enter your choice: "))
+            if choice == 1:
+                country = input("Enter a country: ")
+                daily_budget = int(input("Enter a daily budget in USD: "))
+                add_destination(country, daily_budget)
+            elif choice == 2:
+                list_destinations()
+            elif choice == 3:
+                term = input("Enter any term to search any destination: ")
+                find_destinations(term)
+            elif choice == 4:
+                destination_id = int(input("Enter a specific id to search for a destination: "))
+                found = find_destination_by_id(destination_id)
+                if found is not None:
+                    found.print_destination()
+                else:
+                    print("Destination not found!")
+            elif choice == 5:
+                country = input("Enter a country to remove from list: ")
+                remove_destination(country)
+            elif choice == 6:
+                print("Thanks for using Alexander Travel & Tour system!")
+                print("See you soon :)")
+                flag = False
+            else: 
+                print("Invalid choice!")
+        except ValueError:
+            print("Invalid input Please enter a valid number.")
 
 # ==========================================
 # Manual Testing
 # ==========================================
 
 def main():
-    print("===== TRAVEL PLANNER =====")
-
-    # Add destinations
-    add_destination("Thailand", 150)
-    add_destination("Japan", 200)
-    add_destination("Cambodia", 80)
-
-    print("\n===== ALL DESTINATIONS =====")
-    list_destinations()
-
-    print("\n===== SEARCH DESTINATIONS =====")
-    find_destinations("THAI")
-
-    print("\n===== FIND DESTINATION BY ID =====")
-    found_d = find_destination_by_id(2)
-
-    if found_d is not None:
-        found_d.print_destination()
-    else:
-        print("Destination not found!")
-
-    # Optional deletion test:
-    remove_destination("Thailand")
-    list_destinations()
+    display_menu()
 
 
 if __name__ == "__main__":
