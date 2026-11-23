@@ -108,6 +108,31 @@ def find_destination_by_id(search_id):
 
     return None
 
+# Task 5: Update destination by ID
+def update_destination():
+    try:
+        destination_id = int(input("Enter destination ID to search destination: "))
+        destination = find_destination_by_id(destination_id)
+        if not destination:
+            print("Destination not found to update!")
+            return None
+        else:
+            destination.print_destination()
+            confirm = input("Do you want to change data? (Yes/No): ")
+            if confirm.lower() == "yes":
+                new_country = input("Enter a new country: ")
+                new_budget = int(input("Enter a new daily budget: US$ "))
+                destination.country = new_country
+                destination.daily_budget = new_budget
+                print("Destination updated successfully!")
+                destination.print_destination()
+            elif confirm.lower() == "no":
+                print("Change is not made")
+                return
+            else: 
+                print("Invalid confirmation!")
+    except ValueError:
+        print("Invalid input! Please enter a valid number.")
 
 # Extra Feature: Remove a destination
 def remove_destination(country):
@@ -149,7 +174,8 @@ def display_menu():
         print("3. Search destination(s) using a key term")
         print("4. Search a destination by ID")
         print("5. Delete a destination")
-        print("6. Quit")
+        print("6. Update a destination")
+        print("7. Quit")
         print()
         
         try:
@@ -174,6 +200,8 @@ def display_menu():
                 country = input("Enter a country to remove from list: ")
                 remove_destination(country)
             elif choice == 6:
+                update_destination()
+            elif choice == 7:
                 print("Thanks for using Alexander Travel & Tour system!")
                 print("See you soon :)")
                 flag = False
