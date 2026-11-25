@@ -15,6 +15,16 @@ def main_menu():
 
         try:
             choice = int(input("Enter your choice: "))
+            if choice == 1:
+                destination_menu()
+            elif choice == 2:
+                itinerary_menu()
+            elif choice == 3:
+                print("Thanks for using the service from Alexander Travel & Tour!")
+                print("See you soon! :-)")
+                flag = False
+            else:
+                print("Invalid choice!")
         except ValueError:
             print("Invalid input! Please enter a valid number.")
 
