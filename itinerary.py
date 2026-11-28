@@ -6,9 +6,19 @@ next_itinerary_id = 1
 
 
 # Task 1: Add an itinerary
-def add_itinerary():
+def add_itinerary(traveller_name, destination_id, trip_duration):
     global next_itinerary_id
-    pass
+
+    if (find_destination_by_id(destination_id)):
+        new_travel_itinerary = TravelItinerary(next_itinerary_id, traveller_name, destination_id, trip_duration)
+        travel_itinerary_db.append(new_travel_itinerary)
+        print(f"{traveller_name} was added successfully for Destination ID: {destination_id}!\n Itinerary ID: {next_itinerary_id}")
+        next_itinerary_id += 1
+        print()
+    else:
+        print(f"ID: {destination_id} is not found!")
+        print()
+        return
 
 
 # Task 2: List all itineraries
