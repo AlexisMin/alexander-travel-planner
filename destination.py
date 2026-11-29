@@ -1,6 +1,6 @@
 from models import Destination
+from database import destination_db, travel_itinerary_db
 
-destination_db = []
 next_destination_id = 1
 
 # Task 1: Add a destination
@@ -82,29 +82,34 @@ def update_destination():
     except ValueError:
         print("Invalid input! Please enter a valid number.")
 
+# Extra Feature: Check whether itinerary is present before deleting destination
+def is_destination_present(destination_id):
+    for i in range(len(travel_itinerary_db)):
+        if travel_itinerary_db[i].destination_id == destination_id:
+            return True
+    return False
+
 # Extra Feature: Remove a destination
 def remove_destination(country):
     for i in range(len(destination_db)):
         if country.lower() == destination_db[i].country.lower():
-
+            if is_destination_present(destination_db[i].destination_id):
+                print(f"Cannot delete {country} because there are existing itineraries linked to this destination!")
+                return
             confirm = input("Are you sure you want to delete? (Yes/No): ")
-
             if confirm.lower() == "yes":
                 destination_db.pop(i)
                 print(f"{country} is deleted!")
                 print()
                 return
-
             elif confirm.lower() == "no":
                 print(f"{country} was not deleted!")
                 print()
                 return
-
             else:
                 print("Invalid confirmation!")
                 print()
                 return
-
     print(f"Destination '{country}' was not found!")
     print()
 
