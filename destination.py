@@ -113,7 +113,7 @@ def destination_menu():
     flag = True
     while flag:
         print("--------------------------------------------")
-        print("|      Destination Management Setting      |")
+        print("|       Travel Destination Management      |")
         print("--------------------------------------------")
         print("1. Create a new destination")
         print("2. List all destinations")
