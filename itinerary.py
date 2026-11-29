@@ -34,16 +34,16 @@ def list_itineraries():
 
 
 # Task 3: Search itineraries by traveller's name
-def find_itineraries(term):
+def find_itineraries(name):
     related_itineraries = []
 
     for i in range(len(travel_itinerary_db)):
-        if term.lower() in travel_itinerary_db[i].traveller_name.lower():
+        if name.lower() in travel_itinerary_db[i].traveller_name.lower():
             related_i = travel_itinerary_db[i]
             related_itineraries.append(related_i)
 
     if not related_itineraries:
-        print(f"There is no match found for {term}!")
+        print(f"There is no match found for {name}!")
     else:
         for i in range(len(related_itineraries)):
             related_i = related_itineraries[i]
@@ -122,4 +122,47 @@ def remove_itinerary(itinerary_id):
 
 # Menu setting for itinerary
 def itinerary_menu():
-    print("Itinerary Management - Coming Soon!")
+    flag = True
+    while flag:
+        print("--------------------------------------------")
+        print("|       Travel Itinerary Management        |")
+        print("--------------------------------------------")
+        print("1. Create a new travel itinerary")
+        print("2. List all travel itineraries")
+        print("3. Search itineraries by traveller name")
+        print("4. Search an itinerary by ID")
+        print("5. Delete an itinerary")
+        print("6. Update an itinerary")
+        print("7. Go back to main menu")
+        print()
+
+        try:
+            choice = int(input("Enter your choice: "))
+            if choice == 1:
+                name = input("Enter a name: ")
+                destination_id = int(input("Enter a destination ID: "))
+                trip_duration = int(input("Enter a total number of days: "))
+                add_itinerary(name, destination_id, trip_duration)
+            elif choice == 2:
+                list_itineraries()
+            elif choice == 3:
+                name = input("Enter a traveller name to search any itinerary: ")
+                find_itineraries(name)
+            elif choice == 4:
+                itinerary_id = int(input("Enter a specific id to search for an itinerary: "))
+                found = find_itinerary_by_id(itinerary_id)
+                if found is not None:
+                    found.print_travel_itinerary()
+                else:
+                    print("Itinerary not found!")
+            elif choice == 5:
+                itinerary_id = int(input("Enter an itinerary ID to remove from list: "))
+                remove_itinerary(itinerary_id)
+            elif choice == 6:
+                update_itinerary()
+            elif choice == 7:
+                flag = False
+            else: 
+                print("Invalid choice!")
+        except ValueError:
+            print("Invalid input! Please enter a valid number.")
