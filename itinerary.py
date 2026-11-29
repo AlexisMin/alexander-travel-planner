@@ -35,22 +35,89 @@ def list_itineraries():
 
 # Task 3: Search itineraries by traveller's name
 def find_itineraries(term):
-    pass
+    related_itineraries = []
+
+    for i in range(len(travel_itinerary_db)):
+        if term.lower() in travel_itinerary_db[i].traveller_name.lower():
+            related_i = travel_itinerary_db[i]
+            related_itineraries.append(related_i)
+
+    if not related_itineraries:
+        print(f"There is no match found for {term}!")
+    else:
+        for i in range(len(related_itineraries)):
+            related_i = related_itineraries[i]
+            related_i.print_travel_itinerary()
+            print()
 
 
 # Task 4: Find itinerary by ID
 def find_itinerary_by_id(search_id):
-    pass
+    for i in range(len(travel_itinerary_db)):
+        if search_id == travel_itinerary_db[i].itinerary_id:
+            found_d = travel_itinerary_db[i]
+            return found_d
+
+    return None
+
 
 
 # Task 5: Update itinerary by ID
 def update_itinerary():
-    pass
+    try:
+        itinerary_id = int(input("Enter itinerary ID to search itinerary: "))
+        itinerary = find_itinerary_by_id(itinerary_id)
+        if not itinerary:
+            print("Itinerary not found to update!")
+            return None
+        else:
+            itinerary.print_travel_itinerary()
+            confirm = input("Do you want to change data? (Yes/No): ")
+            if confirm.lower() == "yes":
+                new_name = input("Enter a new name: ")
+                new_destination_id = int(input("Enter a new destination ID: "))
+                new_days = int(input("Enter a new total number of days: "))
+                if not find_destination_by_id(new_destination_id):
+                    print("Destination not found!")
+                    return
+                if new_days < 1:
+                    print("Trip duration must be at least 1 day!")
+                    return
+                itinerary.traveller_name = new_name
+                itinerary.destination_id = new_destination_id
+                itinerary.trip_duration = new_days
+                print("Travel itinerary updated successfully!")
+                itinerary.print_travel_itinerary()
+            elif confirm.lower() == "no":
+                print("Change is not made")
+                return
+            else:
+                print("Invalid confirmation!")
+    except ValueError:
+        print("Invalid input! Please enter a valid number.")
 
 
 # Task 6: Remove an itinerary
-def remove_itinerary():
-    pass
+def remove_itinerary(itinerary_id):
+    for i in range(len(travel_itinerary_db)):
+        if itinerary_id == travel_itinerary_db[i].itinerary_id:
+            confirm = input("Are you sure you want to delete? (Yes/No): ")
+            if confirm.lower() == "yes":
+                travel_itinerary_db.pop(i)
+                print(f"Itinerary {itinerary_id} is deleted!")
+                print()
+                return            
+            elif confirm.lower() == "no":
+                print(f"Itinerary {itinerary_id} was not deleted!")
+                print()
+                return
+            else:
+                print("Invalid confirmation!")
+                print()
+                return
+            
+    print(f"Itinerary {itinerary_id} not found!")
+    print()
 
 
 # Menu setting for itinerary
