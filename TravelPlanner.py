@@ -23,7 +23,7 @@ def main_menu():
                 itinerary_menu()
             elif choice == 3:
                 itinerary_id = int(input("Enter travel itinerary ID: "))
-                print(f"Estimated total travel budget: US$ {budget_calculator(itinerary_id)}")
+                budget_calculator(itinerary_id)
             elif choice == 4:
                 print("Thanks for using the service from Alexander Travel & Tour!")
                 print("See you soon! :-)")

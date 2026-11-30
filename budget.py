@@ -9,6 +9,7 @@ def budget_calculator(itinerary_id):
             return
         else:
             destination = find_destination_by_id(itinerary.destination_id)
-            return destination.daily_budget * itinerary.trip_duration
+            total_budget = destination.daily_budget * itinerary.trip_duration
+            print(f"Estimated total travel budget: US$ {total_budget}")
     except ValueError:
         print("Invalid input! Please enter a valid number.")
