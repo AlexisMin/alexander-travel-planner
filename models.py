@@ -50,4 +50,4 @@ class Attraction:
         print(f"Attraction: {self.attraction_name}")
         print(f"City: {self.city}")
         print(f"Travel Category: {self.category}")
-        print(f"Visit Duration: {self.visit_duration}")
+        print(f"Visit Duration: {self.visit_duration} hours")
