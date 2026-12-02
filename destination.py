@@ -104,7 +104,7 @@ def remove_destination(country):
     for i in range(len(destination_db)):
         if country.lower() == destination_db[i].country.lower():
             if is_destination_present(destination_db[i].destination_id):
-                print(f"Cannot delete {country} because there are existing itineraries linked to this destination!")
+                print(f"Cannot delete {country} because there are existing itineraries or attractions linked to this destination!")
                 return
             confirm = input("Are you sure you want to delete? (Yes/No): ")
             if confirm.lower() == "yes":
