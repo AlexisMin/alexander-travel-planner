@@ -11,11 +11,11 @@ def add_attraction(destination_id, attraction_name, city, category, visit_durati
     if(find_destination_by_id(destination_id) and visit_duration >= 1):
         new_attraction = Attraction(next_attraction_id, destination_id, attraction_name, city, category, visit_duration)
         attraction_db.append(new_attraction)
-        print(f"{attraction_name} was added successfully for destination {destination_id}!\n Itinerary ID: {next_attraction_id}")
+        print(f"{attraction_name} was added successfully for destination {destination_id}!\n Attraction ID: {next_attraction_id}")
         next_attraction_id += 1
         print()
     else:
-        print(f"Destination {destination_id} is not found or total days is less than 1!")
+        print(f"Destination {destination_id} is not found or visit duration is less than 1 hour!")
         print()
         return
 
@@ -85,7 +85,7 @@ def update_attraction():
                 attraction.city = new_city
                 attraction.category = new_category
                 attraction.visit_duration = new_hours
-                print("Travel itinerary updated successfully!")
+                print("Attraction updated successfully!")
                 attraction.print_attraction()
             elif confirm.lower() == "no":
                 print("Change is not made")
@@ -102,11 +102,11 @@ def remove_attraction(attraction_id):
             confirm = input("Are you sure you want to delete? (Yes/No): ")
             if confirm.lower() == "yes":
                 attraction_db.pop(i)
-                print(f"Itinerary {attraction_id} is deleted!")
+                print(f"Attraction {attraction_id} is deleted!")
                 print()
                 return            
             elif confirm.lower() == "no":
-                print(f"Itinerary {attraction_id} was not deleted!")
+                print(f"Attraction {attraction_id} was not deleted!")
                 print()
                 return
             else:
@@ -114,7 +114,7 @@ def remove_attraction(attraction_id):
                 print()
                 return
             
-    print(f"Itinerary {attraction_id} not found!")
+    print(f"Attraction {attraction_id} not found!")
     print()
 
 # Menu setting for attraction
@@ -151,9 +151,9 @@ def attraction_menu():
                 attraction_id = int(input("Enter a specific id to search for an attraction: "))
                 found = find_attraction_by_id(attraction_id)
                 if found is not None:
-                    found.print_travel_itinerary()
+                    found.print_attraction()
                 else:
-                    print("Itinerary not found!")
+                    print("Attraction not found!")
             elif choice == 5:
                 attraction_id = int(input("Enter an attraction ID to remove from list: "))
                 remove_attraction(attraction_id)
