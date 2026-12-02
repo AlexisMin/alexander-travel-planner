@@ -55,8 +55,8 @@ def find_itineraries(name):
 def find_itinerary_by_id(search_id):
     for i in range(len(travel_itinerary_db)):
         if search_id == travel_itinerary_db[i].itinerary_id:
-            found_d = travel_itinerary_db[i]
-            return found_d
+            found_i = travel_itinerary_db[i]
+            return found_i
 
     return None
 
@@ -139,7 +139,7 @@ def itinerary_menu():
         try:
             choice = int(input("Enter your choice: "))
             if choice == 1:
-                name = input("Enter a name: ")
+                name = input("Enter a traveler's name: ")
                 destination_id = int(input("Enter a destination ID: "))
                 trip_duration = int(input("Enter a total number of days: "))
                 add_itinerary(name, destination_id, trip_duration)
