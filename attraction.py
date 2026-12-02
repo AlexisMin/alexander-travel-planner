@@ -11,7 +11,7 @@ def add_attraction(destination_id, attraction_name, city, category, visit_durati
     if(find_destination_by_id(destination_id) and visit_duration >= 1):
         new_attraction = Attraction(next_attraction_id, destination_id, attraction_name, city, category, visit_duration)
         attraction_db.append(new_attraction)
-        print(f"{attraction_name} was added successfully for destination {destination_id}!\n Itinerary ID: {next_itinerary_id}")
+        print(f"{attraction_name} was added successfully for destination {destination_id}!\n Itinerary ID: {next_attraction_id}")
         next_attraction_id += 1
         print()
     else:
