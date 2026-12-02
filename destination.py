@@ -1,5 +1,5 @@
 from models import Destination
-from database import destination_db, travel_itinerary_db
+from database import destination_db, travel_itinerary_db, attraction_db
 
 next_destination_id = 1
 
@@ -82,11 +82,21 @@ def update_destination():
     except ValueError:
         print("Invalid input! Please enter a valid number.")
 
-# Extra Feature: Check whether itinerary is present before deleting destination
+# Extra Feature:
+# Check whether itinerary and/or attraction is present
+# before deleting destination
 def is_destination_present(destination_id):
+    # Check associated travel itineraries
     for i in range(len(travel_itinerary_db)):
         if travel_itinerary_db[i].destination_id == destination_id:
             return True
+
+    # Check associated attractions
+    for i in range(len(attraction_db)):
+        if attraction_db[i].destination_id == destination_id:
+            return True
+
+    # No associated itineraries or attractions found
     return False
 
 # Extra Feature: Remove a destination
