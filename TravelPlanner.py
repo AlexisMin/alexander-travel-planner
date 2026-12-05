@@ -2,6 +2,7 @@ from destination import destination_menu
 from itinerary import itinerary_menu
 from budget import budget_calculator
 from attraction import attraction_menu
+from planner import plan_trip
 
 # Main Menu
 def main_menu():
@@ -14,7 +15,8 @@ def main_menu():
         print("2. Travel Itinerary Management")
         print("3. Travel Budget Calculator")
         print("4. Attraction Management")
-        print("5. Exit Application")
+        print("5. Automated Itinerary Generator")
+        print("6. Exit Application")
         print()
 
         try:
@@ -29,6 +31,9 @@ def main_menu():
             elif choice == 4:
                 attraction_menu()
             elif choice == 5:
+                itinerary_id = int(input("Enter itinerary ID: "))
+                plan_trip(itinerary_id)
+            elif choice == 6:
                 print("Thanks for using the service from Alexander Travel & Tour!")
                 print("See you soon! :-)")
                 flag = False
