@@ -71,7 +71,7 @@ class Attraction:
         return {
             "attraction_id": self.attraction_id,
             "destination_id": self.destination_id,
-            "attraction": self.attraction,
+            "attraction_name": self.attraction_name,
             "city": self.city,
             "category": self.category,
             "visit_duration": self.visit_duration
