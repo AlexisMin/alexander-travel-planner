@@ -13,6 +13,13 @@ class Destination:
         print(f"Country: {self.country}")
         print(f"Daily Budget: ${self.daily_budget:.2f}")
 
+    def to_dict(self):
+        return {
+            "destination_id": self.destination_id,
+            "country": self.country,
+            "daily_budget": self.daily_budget
+        }
+
 
 # Class 2: Travel Itinerary
 class TravelItinerary:
@@ -30,6 +37,14 @@ class TravelItinerary:
         print(f"Traveller's Name: {self.traveller_name}")
         print(f"Destination ID: {self.destination_id}")
         print(f"Trip Duration: {self.trip_duration} days")
+
+    def to_dict(self):
+        return {
+            "itinerary_id": self.itinerary_id,
+            "traveller_name": self.traveller_name,
+            "destination_id": self.destination_id,
+            "trip_duration": self.trip_duration
+        }
 
 # Class 3: Attractions
 class Attraction:
@@ -51,3 +66,13 @@ class Attraction:
         print(f"City: {self.city}")
         print(f"Travel Category: {self.category}")
         print(f"Visit Duration: {self.visit_duration} hours")
+
+    def to_dict(self):
+        return {
+            "attraction_id": self.attraction_id,
+            "destination_id": self.destination_id,
+            "attraction": self.attraction,
+            "city": self.city,
+            "category": self.category,
+            "visit_duration": self.visit_duration
+        }
