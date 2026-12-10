@@ -123,6 +123,15 @@ def remove_destination(country):
     print(f"Destination '{country}' was not found!")
     print()
 
+def restore_destination_id():
+    global next_destination_id
+    highest_id = 0
+    for i in range(len(destination_db)):
+        if destination_db[i].destination_id > highest_id:
+            highest_id = destination_db[i].destination_id
+    next_destination_id = highest_id + 1
+            
+
 # Menu setting for destination
 def destination_menu():
     flag = True

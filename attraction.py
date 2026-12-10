@@ -117,6 +117,14 @@ def remove_attraction(attraction_id):
     print(f"Attraction {attraction_id} not found!")
     print()
 
+def restore_attraction_id():
+    global next_attraction_id
+    highest_id = 0
+    for i in range(len(attraction_db)):
+        if attraction_db[i].attraction_id > highest_id:
+            highest_id = attraction_db[i].attraction_id
+    next_attraction_id = highest_id + 1
+
 # Menu setting for attraction
 def attraction_menu():
     flag = True

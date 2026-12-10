@@ -119,6 +119,14 @@ def remove_itinerary(itinerary_id):
     print(f"Itinerary {itinerary_id} not found!")
     print()
 
+def restore_itinerary_id():
+    global next_itinerary_id
+    highest_id = 0
+    for i in range(len(travel_itinerary_db)):
+        if travel_itinerary_db[i].itinerary_id > highest_id:
+            highest_id = travel_itinerary_db[i].itinerary_id
+    next_itinerary_id = highest_id + 1
+
 
 # Menu setting for itinerary
 def itinerary_menu():

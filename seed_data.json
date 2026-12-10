@@ -1,0 +1,154 @@
+{
+    "destinations": [
+        {
+            "destination_id": 1,
+            "country": "Vietnam",
+            "daily_budget": 120
+        },
+        {
+            "destination_id": 2,
+            "country": "Thailand",
+            "daily_budget": 150
+        },
+        {
+            "destination_id": 3,
+            "country": "Indonesia",
+            "daily_budget": 100
+        },
+        {
+            "destination_id": 4,
+            "country": "Malaysia",
+            "daily_budget": 200
+        },
+        {
+            "destination_id": 5,
+            "country": "Singapore",
+            "daily_budget": 350
+        }
+    ],
+
+    "itineraries": [],
+    
+    "attractions": [
+        {
+            "attraction_id": 1,
+            "destination_id": 1,
+            "attraction_name": "Hoan Kiem Lake",
+            "city": "Hanoi",
+            "category": "Nature",
+            "visit_duration": 1
+        },
+        {
+            "attraction_id": 2,
+            "destination_id": 1,
+            "attraction_name": "Temple of Literature",
+            "city": "Hanoi",
+            "category": "Historical",
+            "visit_duration": 2
+        },
+        {
+            "attraction_id": 3,
+            "destination_id": 1,
+            "attraction_name": "Ho Chi Minh Mausoleum",
+            "city": "Hanoi",
+            "category": "Historical",
+            "visit_duration": 2
+        },
+        {
+            "attraction_id": 4,
+            "destination_id": 2,
+            "attraction_name": "Wat Pho",
+            "city": "Bangkok",
+            "category": "Religious",
+            "visit_duration": 2
+        },
+        {
+            "attraction_id": 5,
+            "destination_id": 2,
+            "attraction_name": "Grand Palace",
+            "city": "Bangkok",
+            "category": "Historical",
+            "visit_duration": 3
+        },
+        {
+            "attraction_id": 6,
+            "destination_id": 2,
+            "attraction_name": "Siam Paragon",
+            "city": "Bangkok",
+            "category": "Shopping",
+            "visit_duration": 3
+        },
+        {
+            "attraction_id": 7,
+            "destination_id": 3,
+            "attraction_name": "National Monument",
+            "city": "Jakarta",
+            "category": "Historical",
+            "visit_duration": 2
+        },
+        {
+            "attraction_id": 8,
+            "destination_id": 3,
+            "attraction_name": "Thousand Island",
+            "city": "Jakarta",
+            "category": "Relaxation",
+            "visit_duration": 5
+        },
+        {
+            "attraction_id": 9,
+            "destination_id": 3,
+            "attraction_name": "Grand Indonesia",
+            "city": "Jakarta",
+            "category": "Shopping",
+            "visit_duration": 3
+        },
+        {
+            "attraction_id": 10,
+            "destination_id": 4,
+            "attraction_name": "Petronas Twin Tower",
+            "city": "Kuala Lumpur",
+            "category": "Sightseeing",
+            "visit_duration": 2
+        },
+        {
+            "attraction_id": 11,
+            "destination_id": 4,
+            "attraction_name": "Batu Caves",
+            "city": "Gombak, Selangor",
+            "category": "Religious",
+            "visit_duration": 2
+        },
+        {
+            "attraction_id": 12,
+            "destination_id": 4,
+            "attraction_name": "Bukit Bintang",
+            "city": "Kuala Lumpur",
+            "category": "Shopping",
+            "visit_duration": 3
+        },
+        {
+            "attraction_id": 13,
+            "destination_id": 5,
+            "attraction_name": "Marina Bay Sands",
+            "city": "Singapore",
+            "category": "Sightseeing",
+            "visit_duration": 2
+        },
+        {
+            "attraction_id": 14,
+            "destination_id": 5,
+            "attraction_name": "Garden By The Bay",
+            "city": "Singapore",
+            "category": "Relaxation",
+            "visit_duration": 2
+        },
+        {
+            "attraction_id": 15,
+            "destination_id": 5,
+            "attraction_name": "Orchard Road",
+            "city": "Singapore",
+            "category": "Shopping",
+            "visit_duration": 2
+        }
+    ]
+}

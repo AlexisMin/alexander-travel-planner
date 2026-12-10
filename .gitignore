@@ -2,3 +2,10 @@
 __pycache__/ 
 *.pyc 
 .env 
+
+# Local customer data and backups
+data.json
+data_before_seed.json
+backup_data.json
+test_data.json
+data_safe_test.json

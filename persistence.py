@@ -2,6 +2,9 @@ import json
 import os
 from models import Destination, TravelItinerary, Attraction
 from database import destination_db, travel_itinerary_db, attraction_db
+import destination
+import itinerary
+import attraction
 
 def save_data():
     destinations = []
@@ -30,48 +33,62 @@ def save_data():
         json.dump(data, file, indent=4)
 
 def load_data():
-    if not os.path.exists("data.json"):
-        return
+    try:
+        if os.path.exists("data.json"):
+            filename = "data.json"
+        elif os.path.exists("seed_data.json"):
+            filename = "seed_data.json"
+        else:
+            return
 
-    with open("data.json", "r") as file:
-        data = json.load(file)
+        with open(filename, "r") as file:
+            data = json.load(file)
 
-        destination_db.clear()
-        travel_itinerary_db.clear()
-        attraction_db.clear()
+            destination_db.clear()
+            travel_itinerary_db.clear()
+            attraction_db.clear()
 
-        for d in data["destinations"]:
-            d = Destination(
-                d["destination_id"],
-                d["country"],
-                d["daily_budget"]
-            )
-            destination_db.append(d)
+            for d in data["destinations"]:
+                d = Destination(
+                    d["destination_id"],
+                    d["country"],
+                    d["daily_budget"]
+                )
+                destination_db.append(d)
 
-        for i in data["itineraries"]:
-            t = TravelItinerary(
-                i["itinerary_id"],
-                i["traveller_name"],
-                i["destination_id"],
-                i["trip_duration"]
-            )
-            travel_itinerary_db.append(t)
+            for i in data["itineraries"]:
+                t = TravelItinerary(
+                    i["itinerary_id"],
+                    i["traveller_name"],
+                    i["destination_id"],
+                    i["trip_duration"]
+                )
+                travel_itinerary_db.append(t)
 
-        for a in data["attractions"]:
-            a = Attraction(
-                a["attraction_id"],
-                a["destination_id"],
-                a["attraction_name"],
-                a["city"],
-                a["category"],
-                a["visit_duration"]
-            )
-            attraction_db.append(a)
+            for a in data["attractions"]:
+                a = Attraction(
+                    a["attraction_id"],
+                    a["destination_id"],
+                    a["attraction_name"],
+                    a["city"],
+                    a["category"],
+                    a["visit_duration"]
+                )
+                attraction_db.append(a)
+
+            if filename == "seed_data.json":
+                save_data()
+    except json.JSONDecodeError:
+        print("File corrupted!")
+        raise SystemExit(1)
 
 if __name__ == "__main__":
     load_data()
-    load_data()
 
-    print("Destinations:", len(destination_db))
-    print("Itineraries:", len(travel_itinerary_db))
-    print("Attractions:", len(attraction_db))
+    destination.restore_destination_id()
+    itinerary.restore_itinerary_id()
+    attraction.restore_attraction_id()
+
+    print("Next destination ID:", destination.next_destination_id)
+    print("Next itinerary ID:", itinerary.next_itinerary_id)
+    print("Next attraction ID:", attraction.next_attraction_id)
