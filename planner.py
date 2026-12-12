@@ -53,8 +53,11 @@ def generate_itinerary(destination_id, trip_duration, max_daily_hours=6):
 
     return schedule
 
-def generate_greedy_itinerary(destination_id, trip_duration, max_daily_hours=6):
-    attractions = get_attractions_by_destination(destination_id)
+def generate_greedy_itinerary(destination_id, trip_duration, preferences=None, max_daily_hours=6):
+    if preferences is None:
+        preferences = []
+    
+    attractions = prioritize_attractions(destination_id, preferences)
     schedule = create_empty_schedule(trip_duration)
 
     daily_hours = {}
@@ -89,7 +92,21 @@ def plan_trip(itinerary_id):
         return
     schedule = generate_greedy_itinerary(
         itinerary.destination_id, 
-        itinerary.trip_duration
+        itinerary.trip_duration,
+        preferences = itinerary.preferences
     )
     display_schedule(schedule)
 
+def calculate_heuristic_score(attraction, preferences):
+    if attraction.category in preferences:
+        return 10
+    return 1
+
+def prioritize_attractions(destination_id, preferences):
+    attraction = get_attractions_by_destination(destination_id)
+    result = sorted(
+        attraction, 
+        key = lambda x: calculate_heuristic_score(x, preferences), 
+        reverse = True
+    )
+    return result

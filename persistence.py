@@ -61,7 +61,8 @@ def load_data():
                     i["itinerary_id"],
                     i["traveller_name"],
                     i["destination_id"],
-                    i["trip_duration"]
+                    i["trip_duration"],
+                    i.get("preferences", [])
                 )
                 travel_itinerary_db.append(t)
 

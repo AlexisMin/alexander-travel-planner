@@ -23,11 +23,16 @@ class Destination:
 
 # Class 2: Travel Itinerary
 class TravelItinerary:
-    def __init__(self, itinerary_id, traveller_name, destination_id, trip_duration):
+    def __init__(self, itinerary_id, traveller_name, destination_id, trip_duration, preferences=None):
         self.itinerary_id = itinerary_id
         self.traveller_name = traveller_name
         self.destination_id = destination_id
         self.trip_duration = trip_duration
+
+        if preferences is None:
+            self.preferences = []
+        else: 
+            self.preferences = preferences 
 
     def print_travel_itinerary(self):
         print("|------------------------|")
@@ -38,12 +43,18 @@ class TravelItinerary:
         print(f"Destination ID: {self.destination_id}")
         print(f"Trip Duration: {self.trip_duration} days")
 
+        if not self.preferences:
+            print("Preferences: No specified preferences")
+        else:
+            print(f"Preferences: {', '.join(self.preferences)}")
+
     def to_dict(self):
         return {
             "itinerary_id": self.itinerary_id,
             "traveller_name": self.traveller_name,
             "destination_id": self.destination_id,
-            "trip_duration": self.trip_duration
+            "trip_duration": self.trip_duration,
+            "preferences": self.preferences
         }
 
 # Class 3: Attractions
