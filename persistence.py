@@ -32,6 +32,44 @@ def save_data():
     with open("data.json", "w") as file:
         json.dump(data, file, indent=4)
 
+def load_seed_data():
+    with open("seed_data.json", "r", encoding="utf-8") as file:
+        data = json.load(file)
+
+    destinations = [
+        Destination(
+            d["destination_id"],
+            d["country"],
+            d["daily_budget"]
+        )
+        for d in data["destinations"]
+    ]
+
+    itineraries = [
+        TravelItinerary(
+            i["itinerary_id"],
+            i["traveller_name"],
+            i["destination_id"],
+            i["trip_duration"],
+            i.get("preferences", [])
+        )
+        for i in data["itineraries"]
+    ]
+
+    attractions = [
+        Attraction(
+            a["attraction_id"],
+            a["destination_id"],
+            a["attraction_name"],
+            a["city"],
+            a["category"],
+            a["visit_duration"]
+        )
+        for a in data["attractions"]
+    ]
+
+    return destinations, itineraries, attractions
+
 def load_data():
     try:
         if os.path.exists("data.json"):

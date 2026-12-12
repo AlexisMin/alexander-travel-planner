@@ -1,10 +1,7 @@
 import streamlit as st
-from database import destination_db, attraction_db, travel_itinerary_db
-from persistence import load_data, save_data
-from destination import find_destination_by_id, add_destination, restore_destination_id
-from planner import generate_greedy_itinerary
-from itinerary import add_itinerary, restore_itinerary_id, find_itinerary_by_id
-from attraction import add_attraction, find_attraction_by_id, restore_attraction_id
+from models import Destination, TravelItinerary, Attraction
+from persistence import load_seed_data
+from planner import calculate_heuristic_score
 
 st.set_page_config(
     page_title="Alexander Travel & Tour",
@@ -12,7 +9,55 @@ st.set_page_config(
     layout="wide"
 )
 
-load_data()
+# Each browser session receives its own independent database.
+if "travel_data" not in st.session_state:
+    st.session_state.travel_data = load_seed_data()
+
+destination_db, travel_itinerary_db, attraction_db = st.session_state.travel_data
+
+
+def find_destination_by_id(search_id):
+    return next((d for d in destination_db if d.destination_id == search_id), None)
+
+
+def find_itinerary_by_id(search_id):
+    return next((t for t in travel_itinerary_db if t.itinerary_id == search_id), None)
+
+
+def find_attraction_by_id(search_id):
+    return next((a for a in attraction_db if a.attraction_id == search_id), None)
+
+
+def next_id(records, field):
+    return max((getattr(record, field) for record in records), default=0) + 1
+
+
+def add_destination(country, daily_budget):
+    destination_db.append(Destination(next_id(destination_db, "destination_id"), country, daily_budget))
+
+
+def add_itinerary(name, destination_id, days, preferences):
+    travel_itinerary_db.append(TravelItinerary(next_id(travel_itinerary_db, "itinerary_id"), name, destination_id, days, preferences))
+
+
+def add_attraction(destination_id, name, city, category, hours):
+    attraction_db.append(Attraction(next_id(attraction_db, "attraction_id"), destination_id, name, city, category, hours))
+
+
+def generate_greedy_itinerary(destination_id, trip_duration, preferences=None, max_daily_hours=6):
+    # Same preference scoring and first-fit scheduling, using session data only.
+    preferences = preferences or []
+    attractions = [a for a in attraction_db if a.destination_id == destination_id]
+    attractions.sort(key=lambda a: calculate_heuristic_score(a, preferences), reverse=True)
+    schedule = {day: [] for day in range(1, trip_duration + 1)}
+    daily_hours = {day: 0 for day in schedule}
+    for attraction in attractions:
+        for day in schedule:
+            if daily_hours[day] + attraction.visit_duration <= max_daily_hours:
+                schedule[day].append(attraction)
+                daily_hours[day] += attraction.visit_duration
+                break
+    return schedule
 
 # Visual theme and shared display helpers
 st.markdown("""
@@ -21,6 +66,9 @@ st.markdown("""
 [data-testid="stSidebar"] label, [data-testid="stSidebar"] p,
 [data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2,
 [data-testid="stSidebar"] h3 {color: #f1f5f9 !important;}
+[data-testid="stSidebar"] [data-testid="stAlert"] p {
+    color: #102b46 !important;
+}
 .travel-hero {background: linear-gradient(120deg, #102b46, #087f83);
 color: white; padding: 2rem; border-radius: 16px; margin-bottom: 1.5rem;}
 .travel-hero h1, .travel-hero p {color: white;}
@@ -34,7 +82,6 @@ def country_name(destination_id):
 
 
 def save_and_refresh(message):
-    save_data()
     st.session_state["notice"] = message
     st.rerun()
 
@@ -42,6 +89,7 @@ def save_and_refresh(message):
 st.sidebar.title("✈ Alexander")
 st.sidebar.caption("TRAVEL & TOUR")
 st.sidebar.divider()
+st.sidebar.info("Demo mode: changes are private to this session and are not permanently saved. A browser reload may reset your data.")
 st.title("Alexander Travel & Tour")
 st.caption("Your personal travel planner")
 if "notice" in st.session_state:
@@ -114,7 +162,7 @@ elif page == "Destination Management":
                          for d in destination_db):
                     st.error("Destination already exists!")
                 else:
-                    restore_destination_id()
+
                     add_destination(country.strip(), daily_budget)
                     save_and_refresh("Destination added.")
 
@@ -225,7 +273,7 @@ elif page == "Attraction Management":
                     if not name.strip() or not city.strip():
                         st.error("Please enter an attraction name and city.")
                     else:
-                        restore_attraction_id()
+
 
                         add_attraction(
                             destination.destination_id,
@@ -360,7 +408,7 @@ elif page == "Travel Itinerary Management":
                     if not name.strip():
                         st.error("Please enter a traveller's name.")
                     else:
-                        restore_itinerary_id()
+
 
                         add_itinerary(
                             name.strip(),
